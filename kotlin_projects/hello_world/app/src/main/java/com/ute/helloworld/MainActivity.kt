@@ -36,6 +36,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {          // aplica el tema (colores, tipografía, formas)
                 MiApp()              // composable raíz — aquí arranca el árbol de UI
+                // MpMiApp()         // MP taller mecánico
             }
         }
     }
