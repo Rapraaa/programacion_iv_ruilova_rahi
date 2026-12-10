@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -59,7 +60,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
 
     // ── Navigation Compose (Paso 3) ────────────────────────────────────────
-    implementation("androidx.navigation:navigation-compose:2.8.5")
+    implementation(libs.androidx.navigation.compose)
 
     // ── Retrofit + Gson (Paso 5) ───────────────────────────────────────────
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
@@ -77,4 +78,26 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.4.1")
     implementation("androidx.camera:camera-lifecycle:1.4.1")
     implementation("androidx.camera:camera-view:1.4.1")
+    implementation("androidx.camera:camera-video:1.4.1")
+
+    // ── Media3 / ExoPlayer: reproducción de video ─────────────────────────
+    val media3Version = "1.5.1"
+    implementation("androidx.media3:media3-exoplayer:$media3Version")
+    implementation("androidx.media3:media3-ui:$media3Version")
+
+    // ── Ubicación ──────────────────────────────────────────────────────────
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+    // Soporte de coroutines para Tasks de Play Services — necesario para .await() en lastLocation
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
+    // Google Maps Compose (para visualizar la ubicación)
+    implementation("com.google.maps.android:maps-compose:6.2.0")
+
+    // ── DataStore ──────────────────────────────────────────────────────────
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // ── Room: usa 2.7.0+; versiones anteriores fallan con KSP2 ─────────────
+    val roomVersion = "2.7.0"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+    ksp("androidx.room:room-compiler:$roomVersion")
 }

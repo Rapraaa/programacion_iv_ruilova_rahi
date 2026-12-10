@@ -1,4 +1,4 @@
-package com.ute.techdash.ui.utils
+package com.ute.techdash.utils
 
 
 import android.content.Context
