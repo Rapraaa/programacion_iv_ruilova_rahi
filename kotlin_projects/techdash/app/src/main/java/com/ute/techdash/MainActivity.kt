@@ -29,6 +29,9 @@ import com.ute.techdash.ui.hardware.sensores.PantallaSensores
 import com.ute.techdash.ui.multimedia.PantallaMultimedia
 import com.ute.techdash.ui.multimedia.VisorImagen
 import com.ute.techdash.ui.TechDashNavGraph
+import com.ute.techdash.ui.MpTallerDashNavGraph
+import com.ute.techdash.ui.multimedia.MpPantallaMultimedia
+import com.ute.techdash.ui.permisos.MpPantallaPermisos
 import com.ute.techdash.ui.theme.TechDashTheme
 
 
@@ -68,6 +71,10 @@ class MainActivity : ComponentActivity() {
                     composable("sensores") { PantallaSensores() }
                     composable("dashboard") { DashboardHardware() }
                 }*/
+                // MP taller mecánico:
+                //MpTallerDashNavGraph()
+                //MpPantallaMultimedia()
+                //MpPantallaPermisos()
                 TechDashNavGraph()
             }
         }

@@ -143,16 +143,10 @@ fun MpPaso03_NavigationScreen() {
             // ── Ruta: detalle — recibe 'id' como argumento ─────────────────
             composable(
                 route     = MpRuta.Detalle.path,
-                arguments = listOf(
-                    navArgument("id") { type = NavType.IntType }
-                )
-            ) { backStackEntry ->
-                // Extraemos el argumento del back stack
-                val id = backStackEntry.arguments?.getInt("id") ?: return@composable
-                MpDetalleRepuestoSimple(
-                    repuestoId = id,
-                    onVolver   = { navController.popBackStack() }
-                )
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ) {
+                // Navigation pasa el SavedStateHandle automáticamente al MpDetalleViewModel
+                MpPantallaDetalle(onVolver = { navController.popBackStack() })
             }
 
             // ── Ruta: perfil ───────────────────────────────────────────────
