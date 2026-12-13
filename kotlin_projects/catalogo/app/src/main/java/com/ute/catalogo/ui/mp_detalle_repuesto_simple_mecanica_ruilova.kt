@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun MpDetalleRepuestoSimple(repuestoId: Int, onVolver: () -> Unit) {
-    // En el Paso 4 esto vendrá de un DetalleViewModel
+    // En el Paso 4 esto vendrá de un MpDetalleViewModel
     val repuesto = com.ute.catalogo.model.repuestosDeMuestra
         .find { it.id == repuestoId }
 
