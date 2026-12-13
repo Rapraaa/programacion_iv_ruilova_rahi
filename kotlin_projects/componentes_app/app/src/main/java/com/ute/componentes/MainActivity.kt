@@ -25,6 +25,20 @@ class MainActivity : ComponentActivity() {
                 // EjercicioBasicoScaffold()
                 // Paso04_ScaffoldScreen()
                 // Paso05_NavBarScreen()
+                // MP taller mecánico:
+                // MpEjercicioBasicoTextField()
+                // MpEjercicioParabrisas()
+                // MpEjercicioBasicoTextFieldConteo()
+                // MpConteoConBoton()
+                // MpEjercicioDescuentoRepuestos()
+                // MpPaso01_TextFieldScreen()
+                // MpPaso02_CardScreen()
+                // MpEjercicioBasicoLazyColumn()
+                // MpPaso03_LazyColumnScreen()
+                // MpEjercicioBasicoScaffold()
+                // MpPaso04_ScaffoldScreen()
+                // MpPaso05_NavBarScreen()
+                // MpPaso06_DialogosScreen()
                 Paso06_DialogosScreen()   // ← paso activo
             }
         }

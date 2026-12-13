@@ -16,6 +16,10 @@ class MainActivity : ComponentActivity() {
                 //Paso01_ViewModelScreen()
                 //Paso02_UiStateScreen()
                 Paso03_NavigationScreenRuilova()
+                // MP taller mecánico:
+                // MpPaso01_ViewModelScreen()
+                // MpPaso02_UiStateScreen()
+                // MpPaso03_NavigationScreen()
                 // Paso04_DetalleScreen()  ← solo para preview, la nav lo llama
                 // Paso05_RetrofitScreen()
                 // Paso06_CompletoScreen()   // ← paso activo
