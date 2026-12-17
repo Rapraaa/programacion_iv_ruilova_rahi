@@ -22,8 +22,10 @@ import androidx.navigation.navArgument
 import com.higuera.shopapp.presentation.components.LoadingScreen
 import com.higuera.shopapp.presentation.ui.auth.LoginScreen
 import com.higuera.shopapp.presentation.ui.auth.RegisterScreen
+import com.higuera.shopapp.presentation.ui.uipublic.cart.CartBottomSheet
 import com.higuera.shopapp.presentation.ui.uipublic.catalog.CatalogScreen
 import com.higuera.shopapp.presentation.ui.uipublic.home.HomeScreen
+import com.higuera.shopapp.presentation.ui.uipublic.product.ProductDetailScreen
 import com.higuera.shopapp.presentation.viewmodel.AuthViewModel
 import com.higuera.shopapp.presentation.viewmodel.CartViewModel
 import com.higuera.shopapp.theme.Surface
@@ -57,6 +59,9 @@ private fun NavGraphContent(
     val isAuthenticated by authViewModel.isAuthenticated.collectAsState()
     val isStaff         by authViewModel.isStaff.collectAsState()
     val cartCount       by cartViewModel.totalItems.collectAsState()
+
+    var showCart         by remember { mutableStateOf(false) }
+    var confirmedOrderId by remember { mutableStateOf<Int?>(null) }
 
     // startDestination se fija UNA SOLA VEZ según el estado inicial de la sesión.
     // Si cambiara dinámicamente, NavHost recrearía el grafo y causaría el parpadeo.
@@ -95,11 +100,28 @@ private fun NavGraphContent(
                 BottomNavBar(
                     navController = navController,
                     cartCount     = cartCount,
-                    onCartClick   = { navController.navigate(Screen.Cart.route) },
+                    onCartClick   = { showCart = true },   // ya no navega, abre el sheet
                 )
             }
         },
     ) { innerPadding ->
+
+        // ── BottomSheet del carrito ─────────────────
+        if (showCart) {
+            CartBottomSheet(
+                cartViewModel   = cartViewModel,
+                isAuthenticated = isAuthenticated,
+                onDismiss       = { showCart = false },
+                onLoginRequired = {
+                    showCart = false
+                    navController.navigate(Screen.Login.route)
+                },
+                onOrderSuccess  = { orderId ->
+                    confirmedOrderId = orderId
+                    showCart         = false
+                },
+            )
+        }
 
         NavHost(
             navController    = navController,
@@ -154,15 +176,12 @@ private fun NavGraphContent(
             composable(
                 route     = "product/{id}",
                 arguments = listOf(navArgument("id") { type = NavType.IntType }),
-            ) {
-                LoadingScreen("Detalle de producto — M5")
-            }
-
-            // ── CARRITO ────────────────────────────
-            composable(Screen.Cart.route) {
-                ScreenWithLogout(
-                    title    = "Carrito — M5",
-                    onLogout = { authViewModel.logout() },
+            ) { backStackEntry ->
+                val id = backStackEntry.arguments?.getInt("id") ?: return@composable
+                ProductDetailScreen(
+                    productId     = id,
+                    onBack        = { navController.popBackStack() },
+                    cartViewModel = cartViewModel,
                 )
             }
 
