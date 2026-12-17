@@ -1,4 +1,11 @@
+// 📁 Nuevo archivo → ui/ajustes/PantallaAjustes.kt
+// ──────────────────────────────────────────────────────────────────
+// Pantalla de ajustes: toggle de tema oscuro, slider de fuente y nombre.
+// Observa los Flows del ViewModel con collectAsStateWithLifecycle.
+// Los cambios se persisten en DataStore y sobreviven al cierre de la app.
+// ──────────────────────────────────────────────────────────────────
 package com.ute.techdash.ui.ajustes
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

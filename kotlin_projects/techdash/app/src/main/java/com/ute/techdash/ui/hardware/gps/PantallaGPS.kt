@@ -1,4 +1,5 @@
 package com.ute.techdash.ui.hardware.gps
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -64,7 +65,7 @@ fun PantallaGPS() {
         ActivityResultContracts.RequestMultiplePermissions()
     ) { resultados ->
         tienePermiso = resultados[android.Manifest.permission.ACCESS_FINE_LOCATION] == true ||
-                resultados[android.Manifest.permission.ACCESS_COARSE_LOCATION] == true
+                       resultados[android.Manifest.permission.ACCESS_COARSE_LOCATION] == true
     }
 
     Scaffold(
@@ -128,7 +129,7 @@ fun PantallaGPS() {
                             else                  Icons.Default.LocationOff,
                             contentDescription = null,
                             tint = if (state.rastreando) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurfaceVariant
+                                   else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 

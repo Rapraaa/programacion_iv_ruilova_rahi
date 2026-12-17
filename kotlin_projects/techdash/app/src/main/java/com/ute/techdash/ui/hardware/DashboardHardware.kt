@@ -1,5 +1,5 @@
-// 📄 Programa completo → ui/hardware/DashboardHardware.kt
 package com.ute.techdash.ui.hardware
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues

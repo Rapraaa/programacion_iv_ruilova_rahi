@@ -1,4 +1,12 @@
+// 📁 Nuevo archivo → utils/PreferenciasRepository.kt
+// ──────────────────────────────────────────────────────────────────
+// Capa de acceso a DataStore Preferences.
+// Cada preferencia (modoOscuro, nombre, fuente) se expone como Flow<T>
+// para que la UI reaccione automáticamente a los cambios.
+// Las escrituras usan dataStore.edit { } — son suspend y transaccionales.
+// ──────────────────────────────────────────────────────────────────
 package com.ute.techdash.utils
+
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
